@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Presets may contain local absolute paths
+presets/*.json
+!presets/example.json
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# App output / user data (never commit these)
+processed/
+*.mp4
+*.mov
+*.mkv
+*.srt
+settings.json
+logs/
+*.log
+.env
+
+# OS
+.DS_Store
+Thumbs.db

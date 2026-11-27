@@ -1,0 +1,19 @@
+[project]
+name = "viral-clip-editor"
+version = "2.0.0"
+description = "Batch styling tool for short-form vertical video clips (logo, AI hook, subtitles, stickers) built on FFmpeg."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["customtkinter>=5.2.2", "Pillow>=10.2.0"]
+
+[project.scripts]
+viral-clip-editor = "viral_clip_editor.app:run"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501", "E402"]

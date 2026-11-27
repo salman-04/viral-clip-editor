@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viral Clip Editor - Setup Guide</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen">
+<main class="max-w-4xl mx-auto px-5 py-10">
+  <header>
+    <h1 class="text-4xl font-bold text-white">Viral Clip Editor <span class="text-violet-400 text-xl align-middle">v2.0</span></h1>
+    <p class="text-slate-400 mt-2">Python desktop app (customtkinter + FFmpeg). Add logo, AI hook, subtitles and stickers to short clips, then batch-process a whole folder. This page is only the setup guide - the app itself is pure Python.</p>
+  </header>
+
+  <section class="grid sm:grid-cols-2 gap-3 mt-8">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><h3 class="font-semibold text-white">Editing</h3><p class="text-sm text-slate-400 mt-1">Drag, resize, snap guides, safe zones, undo/redo, lock, hide, duplicate, delete.</p></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><h3 class="font-semibold text-white">AI hooks</h3><p class="text-sm text-slate-400 mt-1">Pick any local Ollama model or an API: OpenAI-compatible, Gemini, Claude.</p></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><h3 class="font-semibold text-white">Same duration</h3><p class="text-sm text-slate-400 mt-1">30 s in = 30 s out. Duration is locked and verified after every render.</p></div>
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><h3 class="font-semibold text-white">Single + batch</h3><p class="text-sm text-slate-400 mt-1">Preview 10 s, export one clip, or process a folder with presets.</p></div>
+  </section>
+
+  <h2 class="text-2xl font-semibold mt-10 text-white">1. Folder layout</h2>
+  <p class="text-slate-400 mt-1">Put everything in <code class="text-emerald-300">Your_Path\project_01\</code></p>
+  <pre class="bg-slate-900 border border-slate-800 rounded-lg p-4 mt-2 text-sm overflow-x-auto">project_01\
+  main.py
+  requirements.txt
+  README.md
+  viral_clip_editor\
+    app.py  controller.py  state.py  settings.py  tasks.py  config.py  utils.py
+    core\   ai\   ui\
+  tests\
+  presets\</pre>
+
+  <h2 class="text-2xl font-semibold mt-10 text-white">2. Create the virtual environment</h2>
+  <div class="cmd bg-slate-900 border border-slate-800 rounded-lg p-4 mt-2 flex items-start justify-between gap-3">
+    <pre class="text-sm whitespace-pre-wrap">cd PUT_YOUR_ACTUAL_PATH\project_01
+YOUR_PYTHON_PATH\python.exe -m venv venv
+.\venv\Scripts\Activate.ps1</pre>
+    <button class="copy shrink-0 bg-violet-600 hover:bg-violet-500 text-white text-xs px-3 py-1.5 rounded">Copy</button>
+  </div>
+
+  <h2 class="text-2xl font-semibold mt-8 text-white">3. Install packages</h2>
+  <div class="cmd bg-slate-900 border border-slate-800 rounded-lg p-4 mt-2 flex items-start justify-between gap-3">
+    <pre class="text-sm whitespace-pre-wrap">python -m pip install --upgrade pip
+pip install -r requirements.txt</pre>
+    <button class="copy shrink-0 bg-violet-600 hover:bg-violet-500 text-white text-xs px-3 py-1.5 rounded">Copy</button>
+  </div>
+
+  <h2 class="text-2xl font-semibold mt-8 text-white">4. Check tools</h2>
+  <div class="cmd bg-slate-900 border border-slate-800 rounded-lg p-4 mt-2 flex items-start justify-between gap-3">
+    <pre class="text-sm whitespace-pre-wrap">ffmpeg -version
+ffprobe -version
+ollama list</pre>
+    <button class="copy shrink-0 bg-violet-600 hover:bg-violet-500 text-white text-xs px-3 py-1.5 rounded">Copy</button>
+  </div>
+  <p class="text-slate-500 text-sm mt-1">Ollama is optional. You can also use an API key (Settings &rarr; AI &amp; Hooks).</p>
+
+  <h2 class="text-2xl font-semibold mt-8 text-white">5. Run</h2>
+  <div class="cmd bg-slate-900 border border-slate-800 rounded-lg p-4 mt-2 flex items-start justify-between gap-3">
+    <pre class="text-sm whitespace-pre-wrap">python main.py</pre>
+    <button class="copy shrink-0 bg-violet-600 hover:bg-violet-500 text-white text-xs px-3 py-1.5 rounded">Copy</button>
+  </div>
+
+  <h2 class="text-2xl font-semibold mt-8 text-white">6. Five-minute test</h2>
+  <ol class="list-decimal ml-6 mt-2 space-y-1 text-slate-300">
+    <li><b>Open Clip</b> (Ctrl+O) - its .srt loads automatically.</li>
+    <li>Add <b>Subtitles</b>, <b>Hook text</b>, <b>Logo</b>. Drag them; mouse wheel resizes; <b>Del</b> deletes.</li>
+    <li><b>Preview 10 s</b> (Ctrl+P) opens a rendered preview.</li>
+    <li><b>Export Full Clip</b> (Ctrl+E) renders the whole clip - check the duration matches.</li>
+    <li><b>Save Preset</b> (Ctrl+S), then <b>Batch</b> tab &rarr; folder &rarr; <b>Batch Process</b>.</li>
+  </ol>
+
+  <h2 class="text-2xl font-semibold mt-10 text-white">If something breaks</h2>
+  <p class="text-slate-400 mt-1">Copy the full error text (dialog or terminal traceback) and send it back. Logs: Settings &rarr; System &rarr; Open logs folder.</p>
+</main>
+<script>
+  document.querySelectorAll('.cmd').forEach(function (box) {
+    var btn = box.querySelector('.copy');
+    var pre = box.querySelector('pre');
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(pre.innerText).then(function () {
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
